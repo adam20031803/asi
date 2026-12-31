@@ -110,4 +110,23 @@ public class ContratController {
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
         return contratService.affecterContratAReservation(dateSignature, dateDebut, dateFin);
     }
+
+    @Operation(summary = "Lister les contrats d'un client par nom et prénom")
+    @GetMapping("/par-client")
+    public List<ContratResponse> findByClientNomAndPrenom(
+            @RequestParam String nom,
+            @RequestParam String prenom) {
+        return contratService.getContratsByClientNomAndPrenom(nom, prenom).stream()
+                .map(contratMapper::toResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Operation(summary = "Lister les contrats arrivant à échéance sous N heures")
+    @GetMapping("/echeance")
+    public List<ContratResponse> findContratsArrivantAEcheance(
+            @RequestParam(defaultValue = "48") long heures) {
+        return contratService.getContratsArrivantAEcheanceSousHeures(heures).stream()
+                .map(contratMapper::toResponse)
+                .collect(Collectors.toList());
+    }
 }

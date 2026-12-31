@@ -19,4 +19,6 @@ public interface IClientService {
     Client getClientByEmail(String email);
 
     Client getClientByNumPermis(String numPermis);
+
+    List<Client> getTop5ClientsByReservations();
 }

@@ -86,4 +86,19 @@ public class AgenceController {
             @Parameter(description = "Identifiant de l'agence") @PathVariable Long id) {
         agenceService.deleteAgence(id);
     }
+
+    @Operation(summary = "Lister les agences ayant un contrat dont le montant total dépasse un seuil")
+    @GetMapping("/par-montant-contrat")
+    public List<AgenceResponse> findByContratMontantSuperieurA(
+            @RequestParam java.math.BigDecimal montant) {
+        return agenceService.getAgencesWithContratMontantSuperieurA(montant).stream()
+                .map(agenceMapper::toResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Operation(summary = "Obtenir le chiffre d'affaires par agence")
+    @GetMapping("/chiffre-affaires")
+    public List<tn.esprit.autoloc.web.dto.ChiffreAffairesAgenceDTO> getChiffreAffairesParAgence() {
+        return agenceService.getChiffreAffairesParAgence();
+    }
 }

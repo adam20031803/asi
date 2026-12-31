@@ -5,6 +5,7 @@ import tn.esprit.autoloc.domain.StatutReservation;
 import tn.esprit.autoloc.web.dto.ReservationResponseDTO;
 import tn.esprit.autoloc.web.dto.ReservationWithContratRequestDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservationService {
@@ -45,4 +46,9 @@ public interface IReservationService {
      * si montantTotal n'est pas fourni.
      */
     ReservationResponseDTO creerReservationEtContratAssocie(ReservationWithContratRequestDTO requestDTO);
+
+    List<Reservation> getReservationsByClientAndVehiculeAndDateFinBetween(Long idClient,
+                                                                        Long idVehicule,
+                                                                        LocalDate dateDebut,
+                                                                        LocalDate dateFin);
 }

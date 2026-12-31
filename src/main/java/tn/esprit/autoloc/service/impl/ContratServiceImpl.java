@@ -191,6 +191,20 @@ public class ContratServiceImpl implements IContratService {
         return toContratDTO(saved);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<Contrat> getContratsByClientNomAndPrenom(String nom, String prenom) {
+        return contratRepository.findByReservation_Client_NomIgnoreCaseAndReservation_Client_PrenomIgnoreCase(nom, prenom);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Contrat> getContratsArrivantAEcheanceSousHeures(long heures) {
+        LocalDate aujourdHui = LocalDate.now();
+        LocalDate dateLimite = java.time.LocalDateTime.now().plusHours(heures).toLocalDate();
+        return contratRepository.findContratsArrivantAEcheance(aujourdHui, dateLimite);
+    }
+
     // ── Helper de mapping ─────────────────────────────────────────────────────
 
     private ContratDTO toContratDTO(Contrat c) {

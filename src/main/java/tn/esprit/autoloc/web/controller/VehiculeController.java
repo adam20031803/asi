@@ -113,4 +113,16 @@ public class VehiculeController {
             @RequestParam String immatriculation) {
         return vehiculeService.affecterMaintenanceAVehicule(description, immatriculation);
     }
+
+    @Operation(summary = "Rechercher les véhicules disponibles pour une ville, une catégorie et une période")
+    @GetMapping("/disponibles")
+    public List<VehiculeResponse> findVehiculesDisponibles(
+            @RequestParam String ville,
+            @RequestParam tn.esprit.autoloc.domain.CategorieVehicule categorie,
+            @RequestParam @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate dateDebut,
+            @RequestParam @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate dateFin) {
+        return vehiculeService.getVehiculesDisponibles(ville, categorie, dateDebut, dateFin).stream()
+                .map(vehiculeMapper::toResponse)
+                .collect(Collectors.toList());
+    }
 }

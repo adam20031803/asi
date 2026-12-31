@@ -206,6 +206,15 @@ public class VehiculeServiceImpl implements IVehiculeService {
         return toVehiculeDTO(vehicule);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> getVehiculesDisponibles(String ville,
+                                                  CategorieVehicule categorie,
+                                                  LocalDate dateDebut,
+                                                  LocalDate dateFin) {
+        return vehiculeRepository.findVehiculesDisponibles(ville, categorie, dateDebut, dateFin);
+    }
+
     // ── Helper de mapping ─────────────────────────────────────────────────────
 
     private VehiculeDTO toVehiculeDTO(Vehicule v) {

@@ -238,6 +238,17 @@ public class ReservationServiceImpl implements IReservationService {
         return responseDTO;
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<Reservation> getReservationsByClientAndVehiculeAndDateFinBetween(Long idClient,
+                                                                               Long idVehicule,
+                                                                               LocalDate dateDebut,
+                                                                               LocalDate dateFin) {
+        return reservationRepository
+                .findByClient_IdClientAndVehicule_IdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+                        idClient, idVehicule, dateDebut, dateFin);
+    }
+
     // ═════════════════════════════════════════════════════════════════════════
     // Méthode utilitaire de mapping interne
     // ═════════════════════════════════════════════════════════════════════════

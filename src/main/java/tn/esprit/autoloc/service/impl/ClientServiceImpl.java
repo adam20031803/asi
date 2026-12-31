@@ -115,4 +115,10 @@ public class ClientServiceImpl implements IClientService {
     private static boolean isBlank(String valeur) {
         return valeur == null || valeur.isBlank();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Client> getTop5ClientsByReservations() {
+        return clientRepository.findTopClientsByReservations(org.springframework.data.domain.PageRequest.of(0, 5));
+    }
 }

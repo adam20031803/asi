@@ -83,6 +83,23 @@ public class AgenceServiceImpl implements IAgenceService {
         return agenceRepository.findByVilleIgnoreCase(ville);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<Agence> getAgencesWithContratMontantSuperieurA(java.math.BigDecimal montant) {
+        return agenceRepository.findDistinctByVehicules_Reservations_Contrat_MontantTotalGreaterThan(montant);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<tn.esprit.autoloc.web.dto.ChiffreAffairesAgenceDTO> getChiffreAffairesParAgence() {
+        return agenceRepository.getChiffreAffairesParAgence().stream()
+                .map(row -> new tn.esprit.autoloc.web.dto.ChiffreAffairesAgenceDTO(
+                        ((Number) row[0]).longValue(),
+                        (String) row[1],
+                        row[2] != null ? new java.math.BigDecimal(row[2].toString()) : java.math.BigDecimal.ZERO))
+                .collect(java.util.stream.Collectors.toList());
+    }
+
     private static boolean isBlank(String valeur) {
         return valeur == null || valeur.isBlank();
     }

@@ -86,4 +86,12 @@ public class ClientController {
             @Parameter(description = "Identifiant du client") @PathVariable Long id) {
         clientService.deleteClient(id);
     }
+
+    @Operation(summary = "Lister le top 5 des clients par nombre de réservations")
+    @GetMapping("/top5")
+    public List<ClientResponse> getTop5Clients() {
+        return clientService.getTop5ClientsByReservations().stream()
+                .map(clientMapper::toResponse)
+                .collect(Collectors.toList());
+    }
 }

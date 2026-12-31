@@ -41,4 +41,8 @@ public interface IContratService {
     ContratDTO affecterContratAReservation(LocalDate dateSignature,
                                            LocalDate dateDebut,
                                            LocalDate dateFin);
+
+    List<Contrat> getContratsByClientNomAndPrenom(String nom, String prenom);
+
+    List<Contrat> getContratsArrivantAEcheanceSousHeures(long heures);
 }

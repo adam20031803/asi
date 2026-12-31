@@ -5,6 +5,7 @@ import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.web.dto.VehiculeDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IVehiculeService {
@@ -52,4 +53,9 @@ public interface IVehiculeService {
     default VehiculeDTO affecterMaintenanceAvehicule(String description, String immatriculation) {
         return affecterMaintenanceAVehicule(description, immatriculation);
     }
+
+    List<Vehicule> getVehiculesDisponibles(String ville,
+                                           CategorieVehicule categorie,
+                                           LocalDate dateDebut,
+                                           LocalDate dateFin);
 }

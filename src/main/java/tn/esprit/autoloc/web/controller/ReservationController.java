@@ -116,4 +116,17 @@ public class ReservationController {
             @Valid @RequestBody ReservationWithContratRequestDTO dto) {
         return reservationService.creerReservationEtContratAssocie(dto);
     }
+
+    @Operation(summary = "Lister les réservations d'un client pour un véhicule entre deux dates de fin (tri décroissant)")
+    @GetMapping("/recherche")
+    public List<ReservationResponse> findByClientAndVehiculeAndDateFinBetween(
+            @RequestParam Long idClient,
+            @RequestParam Long idVehicule,
+            @RequestParam @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate dateDebut,
+            @RequestParam @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate dateFin) {
+        return reservationService.getReservationsByClientAndVehiculeAndDateFinBetween(
+                        idClient, idVehicule, dateDebut, dateFin).stream()
+                .map(reservationMapper::toResponse)
+                .collect(Collectors.toList());
+    }
 }
